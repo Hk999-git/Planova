@@ -16,6 +16,62 @@ export function offsetDate(date, days) {
   return value.toISOString().slice(0, 10);
 }
 
+export function calculateTeamPerformance(tasks, history, members, start, end) {
+  const workByTask = new Map(tasks.map(({ id }) => [id, {}]));
+  const membersById = new Map(members.map(({ id, name, role }) => [
+    id, { id, name, role, closed: 0, durations: [] },
+  ]));
+
+  // The status history endpoint returns changes in recording order.
+  for (const { taskId, status, previousStatus, completedBy, changedAt } of history) {
+    const work = workByTask.get(taskId);
+    if (!work) continue;
+
+    const time = Date.parse(changedAt);
+    if (!Number.isFinite(time)) continue;
+    const date = calendarDate(new Date(time));
+    if (date > end) continue;
+
+    if (status === "DONE") {
+      const startedAt = work.startedAt;
+      work.closure = {
+        date,
+        completedBy,
+        duration: startedAt !== undefined && time >= startedAt ? time - startedAt : null,
+      };
+      work.startedAt = undefined;
+    } else {
+      work.closure = null;
+      if (previousStatus === "DONE") work.startedAt = undefined;
+      if (status === "IN_PROGRESS") work.startedAt ??= time;
+    }
+  }
+
+  let uncredited = 0;
+  for (const { closure } of workByTask.values()) {
+    if (!closure || closure.date < start) continue;
+    const member = membersById.get(closure.completedBy);
+    if (!member) {
+      uncredited += 1;
+      continue;
+    }
+    member.closed += 1;
+    if (closure.duration !== null) member.durations.push(closure.duration);
+  }
+
+  const rows = [...membersById.values()].map(({ durations, ...member }) => {
+    durations.sort((first, second) => first - second);
+    const timed = durations.length;
+    const middle = Math.floor(timed / 2);
+    const median = timed
+      ? (durations[middle] + durations[Math.floor((timed - 1) / 2)]) / 2
+      : null;
+    return { ...member, timed, median };
+  });
+
+  return { rows, uncredited };
+}
+
 export function calculateProgress(items, history, start, end, today) {
   const tasks = items.filter((item) => item.type === "TASK");
   const eventsByTask = new Map(tasks.map((task) => [task.id, []]));

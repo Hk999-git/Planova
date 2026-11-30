@@ -346,6 +346,29 @@ button:disabled { background: #e5eaf1; color: #526179; cursor: not-allowed; }
 .report-data th { color: #455774; }
 .report-data tr:last-child td { border-bottom: none; }
 
+.performance-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .7rem 1.25rem; }
+.performance-heading p, .performance-empty { margin: .3rem 0 0; color: #526179; font-size: .85rem; }
+.performance-sort label { margin-bottom: .3rem; }
+.performance-sort select { margin-bottom: 0; }
+.performance-empty { padding: .7rem .8rem; margin-top: .8rem; border-radius: .55rem; background: #f4f6fa; }
+.performance-table-wrap { margin-top: 1rem; border: 1px solid #e3e8f0; border-radius: .7rem; overflow: hidden; }
+.performance-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .85rem; }
+.performance-table th, .performance-table td { padding: .65rem .8rem; }
+.performance-table thead { background: #f4f6fa; color: #455774; }
+.performance-table tbody tr { border-top: 1px solid #e3e8f0; }
+.performance-table tbody th { font-weight: 650; }
+.performance-table strong { font-variant-numeric: tabular-nums; }
+.performance-table small { display: block; margin-top: .18rem; color: #526179; font-weight: 400; }
+.performance-member { display: flex; align-items: center; gap: .6rem; }
+.performance-member .workload-avatar { flex: 0 0 auto; width: 2rem; height: 2rem; border-radius: .5rem; font-size: .75rem; }
+.performance-bar { display: block; width: min(100%, 7rem); height: .32rem; margin-top: .32rem; background: #e8ecf5; border-radius: 1rem; }
+.performance-bar > span { display: block; height: 100%; border-radius: inherit; background: #4f46e5; }
+
+@media (max-width: 480px) {
+  .performance-table th, .performance-table td { padding: .6rem .45rem; }
+  .performance-member .workload-avatar { display: none; }
+}
+
 .sign-in-page { min-height: 100vh; display: grid; place-items: center; padding: 1rem; background: radial-gradient(ellipse at 25% 15%, #34366d, #171e39 50%, #111827); color: #fff; }
 .sign-in-panel { width: min(100%, 26rem); padding: 2rem; color: #16213a; box-shadow: 0 24px 70px #090d1d80; }
 .sign-in-panel .workspace-mark { margin-bottom: 1rem; }

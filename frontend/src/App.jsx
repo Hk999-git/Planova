@@ -1055,7 +1055,7 @@ function Workspace({ account, onLogout, logoutError }) {
           />
         )}
         {view === "reports" && !listLoading && !listError && (
-          <ProgressReports items={workItems} requirements={requirements}
+          <ProgressReports items={workItems} requirements={requirements} members={teamMembers}
             workItemsUrl={WORK_ITEMS_URL} requestJson={requestJson} />
         )}
       </main>

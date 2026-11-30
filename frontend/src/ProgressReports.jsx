@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { calculateProgress, calendarDate, offsetDate } from "./progressMetrics";
+import { calculateProgress, calculateTeamPerformance, calendarDate, offsetDate } from "./progressMetrics";
+import TeamPerformance from "./TeamPerformance";
 import { taskStatuses } from "./taskStatuses";
 import { TaskTable } from "./WorkspaceHome";
 
@@ -86,7 +87,7 @@ function CompletionReport({ tasks, requirements }) {
   );
 }
 
-export default function ProgressReports({ items, requirements, workItemsUrl, requestJson }) {
+export default function ProgressReports({ items, requirements, members, workItemsUrl, requestJson }) {
   const today = calendarDate();
   const [start, setStart] = useState(() => offsetDate(today, -13));
   const [end, setEnd] = useState(today);
@@ -104,9 +105,11 @@ export default function ProgressReports({ items, requirements, workItemsUrl, req
   }, [workItemsUrl, requestJson, retry]);
 
   const scopedItems = items.filter((item) => !requirementId || String(item.requirementId) === requirementId);
+  const scopedTasks = scopedItems.filter(({ type }) => type === "TASK");
   const report = history && datePattern.test(start) && datePattern.test(end) && start <= end && end <= today
     ? calculateProgress(scopedItems, history, start, end, today)
     : null;
+  const performance = report && calculateTeamPerformance(scopedTasks, history, members, start, end);
 
   return (
     <div className="reports-view">
@@ -124,7 +127,8 @@ export default function ProgressReports({ items, requirements, workItemsUrl, req
         <div><label htmlFor="reportTo">Through</label><input id="reportTo" type="date" min={start || undefined} max={today} value={end} onChange={(event) => setEnd(event.target.value)} /></div>
       </div>
 
-      <CompletionReport tasks={scopedItems.filter(({ type }) => type === "TASK")} requirements={requirements} />
+      {performance && <TeamPerformance {...performance} />}
+      <CompletionReport tasks={scopedTasks} requirements={requirements} />
       {!history && !historyError && <p role="status">Loading progress…</p>}
       {historyError && (
         <div role="alert">
