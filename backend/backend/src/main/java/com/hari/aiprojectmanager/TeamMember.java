@@ -8,11 +8,11 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 
 enum TeamMember {
-    DEVELOPER_1("Developer 1", Role.DEVELOPER, List.of("Backend APIs", "Databases")),
-    DEVELOPER_2("Developer 2", Role.DEVELOPER, List.of("Frontend", "Integration")),
-    TESTER_1("Tester 1", Role.TESTER, List.of("Unit testing", "Integration testing")),
-    TESTER_2("Tester 2", Role.TESTER, List.of("UI testing", "Regression testing")),
-    REPORTING_1("Reporting 1", Role.REPORTING, List.of("Reports", "Dashboards", "Metrics")),
+    DEVELOPER_1("Hari Krishna", Role.DEVELOPER, List.of("Backend APIs", "Databases")),
+    DEVELOPER_2("Monali", Role.DEVELOPER, List.of("Frontend", "Integration")),
+    TESTER_1("Arpita", Role.TESTER, List.of("Unit testing", "Integration testing")),
+    TESTER_2("Bahubali", Role.TESTER, List.of("UI testing", "Regression testing")),
+    REPORTING_1("Apurva", Role.REPORTING, List.of("Reports", "Dashboards", "Metrics")),
     MANAGER("Project Manager", null, List.of());
 
     enum Role {

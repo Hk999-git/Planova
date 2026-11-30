@@ -2,6 +2,7 @@ package com.hari.aiprojectmanager;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -50,18 +51,26 @@ public class AiRequirementService {
     private final String model;
 
     // GEMINI: Read the key and optional model override from IntelliJ's backend environment.
+    @Autowired
     public AiRequirementService(
             @Value("${GEMINI_API_KEY:}") String apiKey,
             @Value("${GEMINI_MODEL:gemini-3.5-flash-lite}") String model) {
+        this(apiKey, model, geminiClient());
+    }
+
+    AiRequirementService(String apiKey, String model, RestClient client) {
         this.apiKey = apiKey.trim();
         this.model = model.trim();
+        this.client = client;
+    }
 
+    private static RestClient geminiClient() {
         // GEMINI: Use the same direct connection that reached Google in the JShell test.
         var requestFactory = new SimpleClientHttpRequestFactory();
         requestFactory.setProxy(Proxy.NO_PROXY);
         requestFactory.setConnectTimeout(Duration.ofSeconds(10));
         requestFactory.setReadTimeout(Duration.ofSeconds(60));
-        this.client = RestClient.builder()
+        return RestClient.builder()
                 .baseUrl("https://generativelanguage.googleapis.com/v1beta")
                 .requestFactory(requestFactory)
                 .build();

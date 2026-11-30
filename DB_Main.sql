@@ -16,3 +16,15 @@ SELECT id, requirement_id, title, assignee, status
 FROM ai_project_manager.work_items
 WHERE type = 'TASK'
 ORDER BY id DESC;
+
+SHOW CREATE TABLE ai_project_manager.task_comments;
+
+ALTER TABLE `ai_project_manager`.`task_comments`
+    MODIFY COLUMN `author` ENUM(
+        'DEVELOPER_1',
+        'DEVELOPER_2',
+        'REPORTING_1',
+        'TESTER_1',
+        'TESTER_2',
+        'MANAGER'
+    ) NOT NULL;
